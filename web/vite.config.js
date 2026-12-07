@@ -19,6 +19,7 @@ function leerSitio() {
 }
 
 function mensajeWhatsapp(sitio) {
+  if (!sitio.jornada) return 'Hola, quiero agendar una hora de orientación legal para la próxima jornada.';
   return `Hola, quiero agendar una hora de orientación legal para la jornada del ${sitio.jornada.dia.toLowerCase()}.`;
 }
 
@@ -88,12 +89,17 @@ function datosDelSitio() {
   const sitio = leerSitio();
   const { jornada } = sitio;
   const whatsappUrl = `https://wa.me/${sitio.whatsapp}?text=${encodeURIComponent(mensajeWhatsapp(sitio))}`;
-  return {
+  const datos = {
     nombre: sitio.nombre,
     dominio: sitio.dominio,
     url: sitio.url,
     whatsappVisible: sitio.whatsappVisible,
     whatsappUrl,
+    organizacionJsonLd: JSON.stringify(organizacionJsonLd(sitio)),
+  };
+  if (!jornada) return datos;
+  return {
+    ...datos,
     dia: jornada.dia,
     diaMayus: jornada.dia.toUpperCase(),
     diaMinus: jornada.dia.toLowerCase(),
@@ -101,7 +107,6 @@ function datosDelSitio() {
     lugar: jornada.lugar,
     comuna: jornada.comuna,
     eventoJsonLd: JSON.stringify(eventoJsonLd(sitio, whatsappUrl)),
-    organizacionJsonLd: JSON.stringify(organizacionJsonLd(sitio)),
   };
 }
 
@@ -138,7 +143,12 @@ function plantilla() {
       order: 'pre',
       handler(html) {
         const datos = datosDelSitio();
+        const hayJornada = 'dia' in datos;
         return html
+          // <!--con-jornada-->…<!--/con-jornada--> se muestra solo si hay jornada en sitio.json;
+          // <!--sin-jornada-->…<!--/sin-jornada--> solo si no la hay.
+          .replace(/<!--con-jornada-->([\s\S]*?)<!--\/con-jornada-->/g, (_, t) => (hayJornada ? t : ''))
+          .replace(/<!--sin-jornada-->([\s\S]*?)<!--\/sin-jornada-->/g, (_, t) => (hayJornada ? '' : t))
           .replace('{{sprite}}', sprite)
           .replace(/\{\{icon:([\w-]+)\}\}/g, (_, n) => icono(n))
           .replace(/\{\{(\w+)\}\}/g, (m, k) => (k in datos ? datos[k] : m));
@@ -177,7 +187,11 @@ function llmsTxt(sitio) {
 - Atención: gratuita, para mujeres.
 - Temas: pensión de alimentos (fijar, cobrar o cambiar), visitas, violencia y problemas legales de familia.
 - Cómo agendar: por WhatsApp al ${sitio.whatsappVisible} (https://wa.me/${sitio.whatsapp}).
-- Próxima jornada de orientación legal: ${jornada.dia} (${jornada.fechaISO}), ${jornada.horario}, en ${jornada.lugar}, ${jornada.comuna}, Santiago de Chile.
+- Próxima jornada de orientación legal: ${
+    jornada
+      ? `${jornada.dia} (${jornada.fechaISO}), ${jornada.horario}, en ${jornada.lugar}, ${jornada.comuna}, Santiago de Chile.`
+      : 'fecha por confirmar; quienes escriben al WhatsApp reciben el aviso de la fecha y el lugar.'
+  }
 - Nombre: homenaje a Eloísa Zurita Arriagada (1875–1941), considerada la primera feminista del norte de Chile.
 
 ## Páginas

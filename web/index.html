@@ -13,7 +13,7 @@
   <meta property="og:site_name" content="{{nombre}}">
   <meta property="og:locale" content="es_CL">
   <meta property="og:title" content="No estás sola. Tienes derechos.">
-  <meta property="og:description" content="Orientación legal gratuita para mujeres. {{dia}}, {{horario}} · {{lugar}}, {{comuna}}.">
+  <!--con-jornada--><meta property="og:description" content="Orientación legal gratuita para mujeres. {{dia}}, {{horario}} · {{lugar}}, {{comuna}}."><!--/con-jornada--><!--sin-jornada--><meta property="og:description" content="Orientación legal gratuita para mujeres. Agenda tu hora por WhatsApp y te avisamos la fecha de la próxima jornada."><!--/sin-jornada-->
   <meta property="og:url" content="{{url}}/">
   <meta property="og:image" content="{{url}}/og.png">
   <meta property="og:image:secure_url" content="{{url}}/og.png">
@@ -23,10 +23,10 @@
   <meta property="og:image:alt" content="{{nombre}}: orientación legal gratuita para mujeres">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="No estás sola. Tienes derechos.">
-  <meta name="twitter:description" content="Orientación legal gratuita para mujeres. {{dia}}, {{horario}} · {{lugar}}, {{comuna}}.">
+  <!--con-jornada--><meta name="twitter:description" content="Orientación legal gratuita para mujeres. {{dia}}, {{horario}} · {{lugar}}, {{comuna}}."><!--/con-jornada--><!--sin-jornada--><meta name="twitter:description" content="Orientación legal gratuita para mujeres. Agenda tu hora por WhatsApp y te avisamos la fecha de la próxima jornada."><!--/sin-jornada-->
   <meta name="twitter:image" content="{{url}}/og.png">
   <script type="application/ld+json">{{organizacionJsonLd}}</script>
-  <script type="application/ld+json">{{eventoJsonLd}}</script>
+  <!--con-jornada--><script type="application/ld+json">{{eventoJsonLd}}</script><!--/con-jornada-->
   <script type="module" src="/src/main.js"></script>
 </head>
 <body>
@@ -62,7 +62,8 @@
           <a class="btn btn-wa btn-grande" href="{{whatsappUrl}}" target="_blank" rel="noopener">{{icon:whatsapp}}<span>Agenda tu hora por WhatsApp</span></a>
           <a class="btn btn-borde" href="#jornada">Ver la jornada</a>
         </div>
-        <p class="hero-jornada">{{icon:calendar}}<span><b>{{dia}}</b> · {{horario}} · {{lugar}}, {{comuna}}</span></p>
+        <!--con-jornada--><p class="hero-jornada">{{icon:calendar}}<span><b>{{dia}}</b> · {{horario}} · {{lugar}}, {{comuna}}</span></p><!--/con-jornada-->
+        <!--sin-jornada--><p class="hero-jornada">{{icon:calendar}}<span><b>Próxima jornada: pronto.</b> Escríbenos y te avisamos la fecha.</span></p><!--/sin-jornada-->
       </div>
     </section>
 
@@ -86,6 +87,7 @@
     <!-- ============ Jornada ============ -->
     <section class="jornada" id="jornada" data-seccion="jornada" aria-labelledby="t-jornada">
       <h2 class="etq" id="t-jornada">Próxima jornada</h2>
+      <!--con-jornada-->
       <div class="jornada-marco">
         <div class="cuando">
           <span class="q">¿Cuándo?</span>
@@ -99,6 +101,22 @@
         </div>
       </div>
       <a class="btn btn-wa btn-grande" href="{{whatsappUrl}}" target="_blank" rel="noopener">{{icon:whatsapp}}<span>Agenda tu hora y asiste el {{diaMinus}}</span></a>
+      <!--/con-jornada-->
+      <!--sin-jornada-->
+      <div class="jornada-marco">
+        <div class="cuando">
+          <span class="q">¿Cuándo?</span>
+          <span class="fecha">PRONTO</span>
+          <span class="hora">Estamos definiendo la fecha</span>
+        </div>
+        <div class="donde">
+          <span class="q">¿Cómo me entero?</span>
+          <span class="lugar">Escríbenos al WhatsApp</span>
+          <span class="comuna">y te avisamos el día, la hora y el lugar</span>
+        </div>
+      </div>
+      <a class="btn btn-wa btn-grande" href="{{whatsappUrl}}" target="_blank" rel="noopener">{{icon:whatsapp}}<span>Escríbenos por WhatsApp</span></a>
+      <!--/sin-jornada-->
     </section>
 
     <!-- ============ Cómo agendar ============ -->
@@ -107,7 +125,8 @@
       <ol>
         <li><span class="n">1</span><div><b>Escribe al WhatsApp</b><p>{{whatsappVisible}}. El mensaje ya va escrito, solo tienes que enviarlo.</p></div></li>
         <li><span class="n">2</span><div><b>Te confirmamos tu hora</b><p>Te respondemos por el mismo WhatsApp con la hora de tu atención.</p></div></li>
-        <li><span class="n">3</span><div><b>Asiste el {{diaMinus}}</b><p>{{horario}} en {{lugar}}, {{comuna}}.</p></div></li>
+        <!--con-jornada--><li><span class="n">3</span><div><b>Asiste el {{diaMinus}}</b><p>{{horario}} en {{lugar}}, {{comuna}}.</p></div></li><!--/con-jornada-->
+        <!--sin-jornada--><li><span class="n">3</span><div><b>Asiste a la próxima jornada</b><p>Te avisamos por WhatsApp el día, la hora y el lugar.</p></div></li><!--/sin-jornada-->
       </ol>
     </section>
 

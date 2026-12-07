@@ -40,6 +40,8 @@ Para volver a anunciar una jornada, `jornada` lleva esta forma:
 
 La imagen para compartir `public/og.png` hoy no lleva fecha (en la franja café solo dice "Orientación legal gratuita para mujeres").
 Si se le vuelve a escribir una fecha, hay que acordarse de quitarla cuando la jornada pase.
+Las páginas enlazan la imagen como `og.png?v=<huella>`. La huella sale del contenido del archivo al compilar,
+así que al cambiar la imagen las apps de mensajería piden la nueva en vez de mostrar la que tenían guardada.
 
 Al compilar también se generan `robots.txt`, `sitemap.xml` y `llms.txt` (para buscadores y LLM) desde `sitio.json`.
 `url` en `sitio.json` es la dirección oficial (canónica) y debe coincidir con el dominio principal en Vercel.

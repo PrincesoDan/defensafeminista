@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 
 const leer = (ruta) => readFileSync(resolve(import.meta.dirname, ruta), 'utf8');
@@ -13,6 +14,13 @@ const PAGINAS = [
   { ruta: '/quienes-somos/', titulo: 'Quiénes somos', resumen: 'Quiénes somos y los principios que guían nuestro trabajo.' },
   { ruta: '/eloisa-zurita/', titulo: 'Eloísa Zurita', resumen: 'Biografía de Eloísa Zurita Arriagada y por qué llevamos su nombre.' },
 ];
+
+// Dirección de la imagen para compartir con una huella de su contenido (?v=…): si og.png cambia,
+// cambia la dirección y WhatsApp, Telegram y Facebook la piden de nuevo en vez de usar la que guardaron.
+function ogImagen(sitio) {
+  const huella = createHash('sha256').update(readFileSync(resolve(import.meta.dirname, 'public/og.png'))).digest('hex').slice(0, 8);
+  return `${sitio.url}/og.png?v=${huella}`;
+}
 
 function leerSitio() {
   return JSON.parse(leer('src/data/sitio.json'));
@@ -35,7 +43,7 @@ function organizacionJsonLd(sitio) {
       description: DESCRIPCION,
       url: `${sitio.url}/`,
       logo: `${sitio.url}/icon-512.png`,
-      image: `${sitio.url}/og.png`,
+      image: ogImagen(sitio),
       telephone: `+${sitio.whatsapp}`,
       priceRange: 'Gratuito',
       areaServed: { '@type': 'City', name: 'Santiago de Chile' },
@@ -67,7 +75,7 @@ function eventoJsonLd(sitio, whatsappUrl) {
     '@type': 'Event',
     name: 'Jornada de orientación legal gratuita para mujeres',
     description: `Orientación legal gratuita para mujeres en pensión de alimentos, violencia y problemas legales de familia. ${jornada.dia}, ${jornada.horario} en ${jornada.lugar}, ${jornada.comuna}.`,
-    image: `${sitio.url}/og.png`,
+    image: ogImagen(sitio),
     startDate: `${jornada.fechaISO}T${jornada.horaInicio}:00-03:00`,
     endDate: `${jornada.fechaISO}T${jornada.horaFin}:00-03:00`,
     eventStatus: 'https://schema.org/EventScheduled',
@@ -95,6 +103,7 @@ function datosDelSitio() {
     url: sitio.url,
     whatsappVisible: sitio.whatsappVisible,
     whatsappUrl,
+    ogImagen: ogImagen(sitio),
     organizacionJsonLd: JSON.stringify(organizacionJsonLd(sitio)),
   };
   if (!jornada) return datos;
